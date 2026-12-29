@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="img/logo.svg">
+  <title>DCTPublisher</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-card">
+      <img class="loading-logo" src="img/logo.svg" alt="">
+      <strong class="loading-title">DCTPublisher</strong>
+      <p class="loading-subtitle" data-i18n="loading">Loading…</p>
+      <ul class="loading-steps" id="loadingSteps">
+        <li class="loading-step" data-step="settings">
+          <span class="loading-step-icon" aria-hidden="true"></span>
+          <span class="loading-step-copy"><strong data-i18n="loadingSettings">Application settings</strong><small id="loadingSettingsDetail" data-i18n="loadingPending">Pending…</small></span>
+        </li>
+        <li class="loading-step" data-step="steam">
+          <span class="loading-step-icon" aria-hidden="true"></span>
+          <span class="loading-step-copy"><strong data-i18n="loadingSteam">Steam connection</strong><small id="loadingSteamDetail" data-i18n="loadingPending">Pending…</small></span>
+        </li>
+        <li class="loading-step" data-step="game">
+          <span class="loading-step-icon" aria-hidden="true"></span>
+          <span class="loading-step-copy"><strong data-i18n="loadingGame">DataCenter Tycoon</strong><small id="loadingGameDetail" data-i18n="loadingPending">Pending…</small></span>
+        </li>
+        <li class="loading-step" data-step="interface">
+          <span class="loading-step-icon" aria-hidden="true"></span>
+          <span class="loading-step-copy"><strong data-i18n="loadingInterface">Interface</strong><small id="loadingInterfaceDetail" data-i18n="loadingPending">Pending…</small></span>
+        </li>
+      </ul>
+    </div>
+    <small class="loading-version" id="loadingVersion"></small>
+  </div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-row">
+      <img class="brand-logo" src="img/logo.svg" alt="">
+      <div class="brand-copy"><strong>DCT<span>Publisher</span></strong><small>WORKSHOP MANAGER</small></div>
+      <div class="brand-actions">
+        <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></button>
+        <button class="icon-button sidebar-collapse" id="sidebarToggle" aria-label="Collapse navigation" title="Collapse navigation"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="nav-caption" data-i18n="workspace">WORKSPACE</div>
+    <nav class="primary-nav">
+      <a class="nav-link active" href="#home" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span><span class="nav-label" data-i18n="home">Home</span></a>
+      <a class="nav-link" href="#my-mods" data-page="my-mods"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.3 7.7 7.7 4.4 7.7-4.4M12 12v9"/></svg></span><span class="nav-label" data-i18n="my-mods">My Mods</span></a>
+      <a class="nav-link" href="#upload-workshop" data-page="upload-workshop"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 8a4 4 0 0 1 0 8h-2"/><path d="m12 16 0-8m-3 3 3-3 3 3"/></svg></span><span class="nav-label" data-i18n="upload-workshop">Upload Workshop</span><span class="nav-new">+</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="steam-card">
+        <div class="steam-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.7 5.2a2.8 2.8 0 1 1-2.8 2.8 2.8 2.8 0 0 1 2.8-2.8ZM6.2 14.5l4.1 1.7a3.2 3.2 0 1 0 3-4.7l-1.6-.7a4.8 4.8 0 0 1 1.4-1.3l1.5.7a4.6 4.6 0 1 1-4.4 7.8l-4.4-1.8a1.8 1.8 0 0 1 .4-1.7Z"/></svg></div>
+        <div class="steam-card-copy"><strong data-i18n="steamConnection">Steam connection</strong><small><span class="status-dot offline" id="steamDot"></span><span id="steamStatusText" data-i18n="steamNotConfigured">Not configured</span></small></div>
+      </div>
+      <div class="profile-row"><div class="avatar">?</div><div class="profile-copy"><strong id="steamAccountName">Steam account</strong><small></small></div></div>
+      <a class="nav-link sidebar-settings" href="#settings" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4L5 15a8 8 0 0 1 0-2l-1.4-1.1L5 9.5l1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4L19.4 13a8 8 0 0 1 0 2Z"/></svg></span><span class="nav-label" data-i18n="settings">Settings</span></a>
+    </div>
+  </aside>
+  <main class="main-area">
+    <div class="mobile-top"><button class="icon-button" id="mobileMenu" aria-label="Open menu">☰</button><strong>DCTPublisher</strong></div>
+    <div class="update-banner hidden" id="updateBanner"><span></span><button class="button button-primary"></button></div>
+    <div class="page-content" id="pageRoot"></div>
+    <footer class="app-footer"><span>DCTPublisher 0.0.1</span><span>DataCenter Tycoon Workshop Manager</span></footer>
+  </main>
+  <div class="license-overlay hidden" id="licenseOverlay" role="alertdialog" aria-labelledby="licenseTitle">
+    <div class="license-card"><h2 id="licenseTitle"></h2><p id="licenseText"></p><div><button class="button button-secondary" id="licenseStore"></button><button class="button button-primary" id="licenseRetry"></button></div></div>
+  </div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <template id="tpl-home"><section class="workshop-home">
+  <div class="workshop-home-heading">
+    <div>
+      <h1 data-i18n="homeTitle">Subscriptions</h1>
+      <p data-i18n="homeSubtitle">Workshop items you follow on Steam.</p>
+    </div>
+    <button class="button button-secondary home-refresh" data-action="steam-status">
+      <svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg>
+      <span data-i18n="refresh">Refresh</span>
+    </button>
+  </div>
+
+  <div class="workshop-home-tools">
+    <div class="workshop-results"><span class="workshop-results-dot"></span><span class="home-count">0</span><span data-i18n="subscriptions">Subscriptions</span></div>
+    <label class="home-search">
+      <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" placeholder="Search subscriptions…" data-i18n-placeholder="searchSubscriptions">
+    </label>
+  </div>
+
+  <div id="homeGrid" class="workshop-addon-grid"></div>
+  <div id="homeEmpty" class="empty-state workshop-empty">
+    <div class="empty-state-icon">⌁</div>
+    <h3 data-i18n="steamRequiredTitle">Connect to Steam to see your subscriptions</h3>
+    <p data-i18n="steamRequiredText">DCTPublisher will display only Workshop items subscribed to by your Steam account. No sample items are shown.</p>
+    <button class="button button-secondary" data-action="steam-status" data-i18n="checkSteam">Check Steam connection</button>
+  </div>
+</section>
+</template>
+  <template id="tpl-my-mods"><section class="workshop-home workshop-my-mods">
+  <div class="workshop-home-heading">
+    <div>
+      <h1 data-i18n="myModsTitle">My Workshop mods</h1>
+      <p data-i18n="myModsSubtitle">Workshop items published by your Steam account.</p>
+    </div>
+    <a class="button button-primary" href="#upload-workshop" data-navigate="upload-workshop">＋ <span data-i18n="uploadMod">Upload a mod</span></a>
+  </div>
+
+  <div class="workshop-home-tools">
+    <div class="workshop-results"><span class="workshop-results-dot"></span><span class="home-count">0</span><span data-i18n="publishedMods">Published mods</span></div>
+    <label class="home-search">
+      <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" placeholder="Search your mods…" data-i18n-placeholder="searchMyMods">
+    </label>
+  </div>
+
+  <div id="myModsGrid" class="workshop-addon-grid"></div>
+  <div id="myModsEmpty" class="empty-state workshop-empty">
+    <div class="empty-state-icon">▧</div>
+    <h3 data-i18n="noPublishedItemsTitle">No published Workshop items loaded</h3>
+    <p data-i18n="noPublishedItemsText">Your published items will appear here after Steamworks is connected.</p>
+    <button class="button button-primary" data-navigate="upload-workshop" data-i18n="uploadMod">Upload a mod</button>
+  </div>
+</section>
+</template>
+  <template id="tpl-upload-workshop"><section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="publishing">PUBLISHING</span></div><h1 data-i18n="uploadTitle">Upload to Workshop</h1><p data-i18n="uploadSubtitle">Publish a new mod or send an update to an existing Workshop item.</p></div></section>
+<div class="upload-layout"><div class="upload-main">
+<section class="panel mode-panel">
+  <div class="panel-heading"><div class="step-number">00</div><div><h2 data-i18n="publishingMode">Publishing mode</h2><p data-i18n="publishingModeHint">Choose whether to create a new Workshop item or update one you already own.</p></div></div>
+  <div class="mode-options">
+    <label class="mode-option selected" id="newModeCard"><input type="radio" name="publishMode" value="new" checked><span class="mode-option-icon">＋</span><span class="mode-option-copy"><strong data-i18n="newUpload">New upload</strong><small data-i18n="newUploadHint">Create a new item on Steam Workshop.</small></span><span class="mode-check">✓</span></label>
+    <label class="mode-option" id="updateModeCard"><input type="radio" name="publishMode" value="update"><span class="mode-option-icon">↻</span><span class="mode-option-copy"><strong data-i18n="updateExisting">Update existing mod</strong><small data-i18n="updateExistingHint">Upload changes to one of your published items.</small></span><span class="mode-check">✓</span></label>
+  </div>
+  <div class="existing-mod-picker hidden" id="existingModPicker">
+    <label class="field"><span data-i18n="selectPublishedMod">Select a published mod</span>
+      <select id="existingModSelect">
+        <option value="">Connect Steam to load your published mods…</option>
+        
+      </select>
+    </label>
+    <div class="workshop-id-row"><span><small data-i18n="workshopItemId">Workshop Item ID</small><strong id="selectedWorkshopId">—</strong></span><span class="id-verified"><i></i><span data-i18n="ownedItem">Your published item</span></span></div>
+    <p class="picker-help" data-i18n="updatePickerHelp">Only items published by your connected Steam account should be selectable here.</p>
+  </div>
+</section>
+<section class="panel"><div class="panel-heading"><div class="step-number">01</div><div><h2 data-i18n="modFiles">Mod files</h2><p data-i18n="modFilesHint">Choose the mod folder containing mod.json.</p></div></div><label class="dropzone" id="dropzone" data-action="browse-folder"><span class="drop-icon">⇧</span><strong data-i18n="dropFolder">Drop your mod folder here</strong><span data-i18n="orBrowse">Select a folder using the native file picker</span><small data-i18n="folderRequirement">A mod folder with mod.json · Maximum size 2 GB</small></label><div class="selected-folder hidden" id="selectedFolder"><span class="file-icon">▱</span><div><strong id="folderName">Mod folder</strong><small id="folderMeta"></small></div><button class="icon-button" id="clearFolder">×</button></div></section>
+<section class="panel"><div class="panel-heading"><div class="step-number">02</div><div><h2 data-i18n="workshopDetails">Workshop details</h2><p data-i18n="workshopDetailsHint">This information appears on your Workshop page.</p></div></div><div class="form-grid"><label class="field full"><span data-i18n="titleLabel">Title *</span><input id="modTitle" maxlength="128" placeholder="Give your mod a clear name"><small><span id="titleCount">0</span> / 128</small></label><label class="field full"><span data-i18n="descriptionLabel">Description</span><textarea id="modDescription" rows="5" placeholder="Describe what your mod adds or changes…"></textarea></label><label class="field"><span data-i18n="categoryLabel">Category</span><select id="modCategory"><option>Content</option><option>Machines</option><option>Decor</option><option>Cosmetics</option><option>Systems</option><option>Layouts</option><option>Translation</option><option>QoL</option><option>Tweaks</option></select></label><label class="field"><span data-i18n="visibilityLabel">Visibility</span><select id="modVisibility"><option>Private</option><option>Friends Only</option><option>Unlisted</option><option>Public</option></select></label><label class="field full"><span data-i18n="previewLabel">Preview image</span><div class="preview-picker"><input id="previewFile" type="file" accept="image/png,image/jpeg"><span class="preview-hint">PNG or JPG · Under 1 MB</span></div></label></div></section>
+<section class="panel"><div class="panel-heading"><div class="step-number">03</div><div><h2 data-i18n="uploadOptions">Upload options</h2><p data-i18n="uploadOptionsHint">Choose how this Workshop item should be handled.</p></div></div><p class="mode-summary" id="modeSummary" data-i18n="newModeSummary">A new Workshop item will be created. Its ID will be saved to mod.json after a successful upload.</p><label class="field full"><span data-i18n="changeNote">Change note</span><textarea id="changeNote" rows="3" placeholder="What changed in this update?"></textarea></label></section>
+<div class="upload-actions"><span class="secure-note" data-i18n="steamSecure">Steam handles authentication securely.</span><button class="button button-primary button-large" id="publishButton">⇧ <span data-i18n="publishWorkshop">Publish to Workshop</span></button></div>
+</div><aside class="upload-aside"><section class="panel tips-panel"><div class="tips-title"><span>✦</span><h3 data-i18n="beforeUpload">Before you upload</h3></div><ul><li data-i18n="tipOne">Make sure mod.json contains a valid mod ID and version.</li><li data-i18n="tipTwo">Use preview.png or preview.jpg for your thumbnail.</li><li data-i18n="tipThree">Remove temporary or system files.</li><li data-i18n="tipFour">First upload creates a Workshop item; later uploads update it.</li></ul></section><section class="panel limits-panel"><h3 data-i18n="uploadLimits">Upload limits</h3><div><span>Maximum folder size</span><strong>2 GB</strong></div><div><span>Preview image</span><strong>1 MB</strong></div><div><span>Title length</span><strong>128 bytes</strong></div><div><span>Description</span><strong>8,000 bytes</strong></div></section></aside></div></template>
+  <template id="tpl-settings"><section class="page-heading settings-page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="preferences">PREFERENCES</span></div>
+    <h1 data-i18n="settingsTitle">Settings</h1>
+    <p data-i18n="settingsSubtitle">Manage your application preferences.</p>
+  </div>
+</section>
+
+<div class="settings-shell">
+  <nav class="settings-nav" aria-label="Settings sections">
+    <span class="settings-nav-label" data-i18n="settingsTitle">Settings</span>
+    <a class="settings-nav-link active" href="#appearance-settings"><span class="settings-nav-icon">◐</span><span data-i18n="appearanceLanguage">Appearance & language</span></a>
+    <a class="settings-nav-link" href="#system-settings"><span class="settings-nav-icon">⌘</span><span data-i18n="systemTitle">System</span></a>
+    <a class="settings-nav-link" href="#about-settings"><span class="settings-nav-icon">ⓘ</span><span data-i18n="aboutSection">About</span></a>
+  </nav>
+
+  <div class="settings-content">
+    <section class="settings-section" id="appearance-settings">
+      <div class="settings-section-heading">
+        <div><h2 data-i18n="appearanceLanguage">Appearance & language</h2><p data-i18n="appearanceHint">Choose how DCTPublisher looks and which language it uses.</p></div>
+      </div>
+      <div class="settings-control-block">
+        <div class="settings-control-copy"><strong data-i18n="theme">Theme</strong><small data-i18n="themeHint">Choose your preferred appearance.</small></div>
+        <div class="theme-options settings-theme-options">
+          <button class="theme-choice" data-theme-choice="dark"><span class="theme-preview dark-preview"></span><span data-i18n="dark">Dark</span></button>
+          <button class="theme-choice" data-theme-choice="light"><span class="theme-preview light-preview"></span><span data-i18n="light">Light</span></button>
+          <button class="theme-choice selected" data-theme-choice="system"><span class="theme-preview system-preview"></span><span data-i18n="system">System</span></button>
+        </div>
+      </div>
+      <div class="settings-control-block language-control-block">
+        <div class="settings-control-copy"><strong data-i18n="language">Language</strong><small data-i18n="languageHint">System language is selected automatically when supported.</small></div>
+        <select class="language-select" id="languageSelect"><option value="auto" data-i18n="systemDefault">System default</option><option value="en">English</option><option value="fr">Français</option></select>
+      </div>
+      <div class="settings-inline-info"><span>ⓘ</span><span data-i18n="languageInfo">Unsupported system languages fall back to English. Manual selection is saved.</span></div>
+    </section>
+
+    <section class="settings-section" id="system-settings">
+      <div class="settings-section-heading settings-system-heading">
+        <div><h2 data-i18n="systemTitle">System</h2><p data-i18n="systemHint">Steam and DataCenter Tycoon environment checks.</p></div>
+        <span class="settings-ready"><span class="status-dot offline"></span><span data-i18n="diagnosticsPending">Checks not run</span></span>
+      </div>
+      <div class="settings-system-actions"><span data-i18n="realChecksOnly">Only verified results are displayed</span><div class="toolbar-buttons"><button class="button button-secondary" id="refreshChecks" data-i18n="runChecks">Run checks again</button><button class="button button-secondary" id="selectGame" data-i18n="selectGameFolder">Select game folder</button></div></div>
+      <div class="settings-check-list">
+        <div class="check-item"><span class="check-warn" id="steamClientIcon">!</span><div><strong data-i18n="steamClient">Steam client</strong><small id="steamClientDetail">Not checked by this build.</small></div><span class="check-status warning" id="steamClientStatus" data-i18n="notChecked">Not checked</span></div>
+        <div class="check-item"><span class="check-warn" id="steamworksIcon">!</span><div><strong data-i18n="steamworksApi">Steamworks API</strong><small id="steamworksDetail">AppID 5458740</small></div><span class="check-status warning" id="steamworksStatus" data-i18n="notConfigured">Not configured</span></div>
+        <div class="check-item"><span class="check-warn" id="gameIcon">!</span><div><strong data-i18n="gameInstalled">DataCenter Tycoon</strong><small id="gameDetail">Installation not checked.</small></div><span class="check-status warning" id="gameStatus" data-i18n="notChecked">Not checked</span></div>
+        <div class="check-item"><span class="check-warn" id="agreementIcon">!</span><div><strong data-i18n="workshopAgreement">Workshop agreement</strong><small id="agreementDetail">Agreement status cannot be checked until Steamworks is connected.</small></div><span class="check-status warning" id="agreementStatus" data-i18n="notChecked">Not checked</span></div>
+      </div>
+    </section>
+
+    <section class="settings-section settings-about-section" id="about-settings">
+      <div class="settings-section-heading"><div><h2 data-i18n="aboutSection">About</h2><p data-i18n="aboutHint">Application information and credits.</p></div></div>
+      <div class="settings-about-row"><div class="settings-about-brand"><img class="settings-about-mark" src="img/logo.svg" alt=""><div><strong>DCTPublisher</strong><small data-i18n="aboutDescription">A community tool for managing and publishing DataCenter Tycoon mods.</small></div></div><span class="version-chip">0.0.1</span></div>
+      <div class="settings-about-actions"><button class="button button-secondary" id="checkUpdateButton"></button><button class="button button-secondary" id="changelogButton"></button></div>
+      <div class="settings-about-meta"><div><span data-i18n="developer">Developer</span><strong>DiumStream</strong></div><div><span data-i18n="platform">Platform</span><strong>Linux</strong></div><div><span data-i18n="license">License</span><strong>All rights reserved</strong></div></div>
+    </section>
+  </div>
+</div>
+</template>
+  <script src="js/bridge.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
