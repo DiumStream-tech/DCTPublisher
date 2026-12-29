@@ -213,9 +213,10 @@ public sealed class AppBridge(SettingsService settings, WorkshopService workshop
             }
             if (OperatingSystem.IsWindows())
             {
-                var script = "Add-Type -AssemblyName System.Windows.Forms; $d=New-Object System.Windows.Forms.FolderBrowserDialog; if($d.ShowDialog() -eq 'OK'){[Console]::Write($d.SelectedPath)}";
+                var script = "[Console]::OutputEncoding=New-Object System.Text.UTF8Encoding($false); Add-Type -AssemblyName System.Windows.Forms; $d=New-Object System.Windows.Forms.FolderBrowserDialog; if($d.ShowDialog() -eq 'OK'){[Console]::Write($d.SelectedPath)}";
                 var psi = new ProcessStartInfo("powershell", $"-NoProfile -STA -Command \"{script}\"")
-                { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+                { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true,
+                  StandardOutputEncoding = System.Text.Encoding.UTF8 };
                 using var process = Process.Start(psi);
                 if (process is null) return new { cancelled = true };
                 var selected = process.StandardOutput.ReadToEnd().Trim();

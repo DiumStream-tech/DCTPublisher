@@ -12,7 +12,9 @@ public sealed class UpdateService
 {
     public const string RepositoryUrl = "https://github.com/DiumStream-tech/DCTPublisher";
     private const string LatestApi = "https://api.github.com/repos/DiumStream-tech/DCTPublisher/releases/latest";
-    private const string AssetName = "DCTPublisher-linux-x64.zip";
+    private static readonly string AssetName =
+        OperatingSystem.IsWindows() ? "DCTPublisher-windows-x64.zip" : "DCTPublisher-linux-x64.zip";
+    private static bool CanSelfUpdate => OperatingSystem.IsLinux() || OperatingSystem.IsWindows();
     private static readonly HttpClient Http = CreateClient();
 
     private Release? _latest;
@@ -40,7 +42,7 @@ public sealed class UpdateService
                 available,
                 current = CurrentVersion,
                 latest = _latest?.Version.ToString(3),
-                canInstall = available && OperatingSystem.IsLinux() && _latest?.AssetUrl is not null && _latest.Sha256 is not null
+                canInstall = available && CanSelfUpdate && _latest?.AssetUrl is not null && _latest.Sha256 is not null
             };
         }
         catch (Exception ex)
@@ -53,7 +55,7 @@ public sealed class UpdateService
     {
         Check();
         var release = _latest;
-        if (!OperatingSystem.IsLinux() || release?.AssetUrl is null || release.Sha256 is null)
+        if (!CanSelfUpdate || release?.AssetUrl is null || release.Sha256 is null)
             throw new InvalidOperationException("No installable update was found.");
         if (release.Version <= Normalize(Assembly.GetEntryAssembly()?.GetName().Version))
             throw new InvalidOperationException("DCTPublisher is already up to date.");
@@ -77,14 +79,41 @@ public sealed class UpdateService
             throw new InvalidOperationException("The update archive does not contain DCTPublisher.");
 
         // Files are replaced once this process has exited, then the application restarts.
+        var start = OperatingSystem.IsWindows()
+            ? WindowsInstaller(staging, work)
+            : LinuxInstaller(staging, work);
+        using var process = Process.Start(start) ?? throw new InvalidOperationException("The update could not be started.");
+        RestartPending = true;
+        return new { restarting = true };
+    }
+
+    private static ProcessStartInfo LinuxInstaller(string staging, string work)
+    {
         const string script = "while kill -0 \"$1\" 2>/dev/null; do sleep 0.5; done; "
             + "cp -a \"$2\"/. \"$3\"/ && chmod +x \"$3/DCTPublisher\" && rm -rf \"$4\"; exec \"$3/DCTPublisher\""; // Restart even if the copy failed.
         var start = new ProcessStartInfo("/bin/sh") { UseShellExecute = false };
         foreach (var argument in new[] { "-c", script, "sh", Environment.ProcessId.ToString(), staging, AppContext.BaseDirectory, work })
             start.ArgumentList.Add(argument);
-        using var process = Process.Start(start) ?? throw new InvalidOperationException("The update could not be started.");
-        RestartPending = true;
-        return new { restarting = true };
+        return start;
+    }
+
+    private static ProcessStartInfo WindowsInstaller(string staging, string work)
+    {
+        // Paths travel as environment variables, so no character in them is read as code.
+        // Restart even if the copy failed.
+        const string script = "$ErrorActionPreference = 'Stop'; "
+            + "Wait-Process -Id ([int]$env:DCT_PID) -ErrorAction SilentlyContinue; "
+            + "try { Get-ChildItem -LiteralPath $env:DCT_SOURCE -Force | Copy-Item -Destination $env:DCT_TARGET -Recurse -Force; "
+            + "Remove-Item -LiteralPath $env:DCT_WORK -Recurse -Force } "
+            + "finally { [System.Diagnostics.Process]::Start((Join-Path $env:DCT_TARGET 'DCTPublisher.exe')) | Out-Null }";
+        var start = new ProcessStartInfo("powershell") { UseShellExecute = false, CreateNoWindow = true };
+        foreach (var argument in new[] { "-NoProfile", "-Command", script })
+            start.ArgumentList.Add(argument);
+        start.Environment["DCT_PID"] = Environment.ProcessId.ToString();
+        start.Environment["DCT_SOURCE"] = staging;
+        start.Environment["DCT_TARGET"] = AppContext.BaseDirectory;
+        start.Environment["DCT_WORK"] = work;
+        return start;
     }
 
     private static Release? FetchLatest()

@@ -30,7 +30,8 @@ internal static class Program
             .SetContextMenuEnabled(false)
             .SetDevToolsEnabled(false)
             .SetLogVerbosity(0)
-            .SetIconFile(Path.Combine(AppContext.BaseDirectory, "wwwroot", "img", "logo.png"))
+            .SetIconFile(Path.Combine(AppContext.BaseDirectory, "wwwroot", "img",
+                OperatingSystem.IsWindows() ? "logo.ico" : "logo.png"))
             .Load(uiPath);
 
         // Steam calls and folder pickers can take a while: keep them off the UI thread,

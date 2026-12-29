@@ -7,6 +7,7 @@
     <RootNamespace>DCTPublisher</RootNamespace>
     <AssemblyName>DCTPublisher</AssemblyName>
     <Version>0.0.1</Version>
+    <ApplicationIcon>wwwroot/img/logo.ico</ApplicationIcon>
     <ApplicationManifest Condition="'$(OS)' == 'Windows_NT'">app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
@@ -29,6 +30,12 @@
   </ItemGroup>
   <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
     <Content Include="../../native/linux-x64/libsteam_api.so" Link="libsteam_api.so">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <Content Include="../../native/windows-x64/steam_api64.dll" Link="steam_api64.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>

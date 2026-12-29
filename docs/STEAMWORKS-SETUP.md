@@ -5,8 +5,8 @@ DCTPublisher uses Steamworks.NET with DataCenter Tycoon AppID `5458740`.
 ## Local machine
 
 1. Install the Steam desktop client and sign in with the account that will publish the mods.
-2. Linux needs no SDK. On Windows or macOS, set `STEAMWORKS_SDK` to the Steamworks SDK root.
-3. Run `./build.sh`. On Linux x64, the build copies `native/linux-x64/libsteam_api.so` beside the executable.
+2. Linux and Windows need no SDK. On macOS, set `STEAMWORKS_SDK` to the Steamworks SDK root.
+3. Run `./build.sh` (Linux) or `build.ps1` (Windows). The build copies the Steam runtime from `native/` beside the executable.
 4. Start Steam before launching DCTPublisher.
 
 For local standalone runs, DCTPublisher writes `steam_appid.txt` containing `5458740` beside the executable. Do not ship a development `steam_appid.txt` as a substitute for the proper Steam launch context.

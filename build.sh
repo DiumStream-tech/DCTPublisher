@@ -45,10 +45,9 @@ case "$(uname -s)" in
     fi
     ;;
   MINGW*|MSYS*|CYGWIN*)
-    if [[ -n "${STEAMWORKS_SDK:-}" && -f "$STEAMWORKS_SDK/redistributable_bin/win64/steam_api64.dll" ]]; then
-      cp "$STEAMWORKS_SDK/redistributable_bin/win64/steam_api64.dll" "$APP_OUTPUT/"
-    else
-      echo "WARNING: Set STEAMWORKS_SDK to install the Windows Steamworks runtime."
+    if [[ ! -s "$APP_OUTPUT/steam_api64.dll" ]]; then
+      echo "ERROR: $APP_OUTPUT/steam_api64.dll is missing. Check native/windows-x64/steam_api64.dll." >&2
+      exit 1
     fi
     ;;
 esac

@@ -11,3 +11,4 @@ First release.
 - Dark and light themes.
 - English and French interface, following the system language.
 - Application logo and menu shortcut.
+- Windows x64 support.

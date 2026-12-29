@@ -7,5 +7,6 @@
 *.suo
 *.log
 publish/
+dist/
 artifacts/
 .cache/

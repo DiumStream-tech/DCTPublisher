@@ -1,6 +1,6 @@
 # DCTPublisher
 
-Steam Workshop manager for **DataCenter Tycoon** (AppID `5458740`) on Linux.
+Steam Workshop manager for **DataCenter Tycoon** (AppID `5458740`) on Linux and Windows.
 The interface is HTML/CSS/JavaScript hosted in Photino.NET; the logic is C# / .NET 10.
 
 ## Features
@@ -13,17 +13,26 @@ The interface is HTML/CSS/JavaScript hosted in Photino.NET; the logic is C# / .N
 
 ## Requirements
 
-- Linux x86-64 with WebKitGTK 4.1.
+- Linux x86-64 with WebKitGTK 4.1, or Windows 10/11 x64 with the
+  [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 - Steam running and signed in with an account that owns DataCenter Tycoon.
 - .NET 10 (SDK to build from source, runtime to run a release).
 
 ## Build and run
+
+Linux:
 
 ```bash
 ./run.sh
 ```
 
 `run.sh` also adds DCTPublisher and its logo to the application menu.
+
+Windows (double-click or run from a terminal):
+
+```bat
+run.bat
+```
 
 ## Publishing a mod
 
@@ -41,6 +50,7 @@ See [docs/STEAMWORKS-SETUP.md](docs/STEAMWORKS-SETUP.md) for the Steamworks conf
 1. Raise `<Version>` in `src/App/DCTPublisher.csproj`.
 2. Add a `## [X.Y.Z]` section to [CHANGELOGS.md](CHANGELOGS.md).
 3. Push to `main`.
+4. In **Actions > Release > Run workflow**, enter the tag `vX.Y.Z`.
 
 ## License
 
