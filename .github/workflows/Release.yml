@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Git tag to publish (for example: v1.0.0)"
+        description: "Git tag to publish (for example: v0.0.1)"
         required: true
         type: string
 
@@ -20,16 +20,16 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       tag: ${{ steps.version.outputs.tag }}
+      sha: ${{ steps.version.outputs.sha }}
 
     steps:
-      # checkout v7 supports SHA-256 repositories; v4 and v5 do not.
       - name: Checkout main
         uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
-      - name: Create or use selected tag
+      - name: Check the selected tag
         id: version
         shell: bash
         env:
@@ -55,8 +55,6 @@ jobs:
           if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
             echo "Tag $TAG already exists. Using existing tag."
             git checkout "$TAG"
-          else
-            NEW_TAG=true
           fi
 
           if [ "$(read_version)" != "$VERSION" ]; then
@@ -64,21 +62,13 @@ jobs:
             exit 1
           fi
 
-          # Checked before tagging, so a missing section leaves no tag behind.
           if ! awk -v title="## [$VERSION]" 'index($0, "## [") == 1 { found = index($0, title) == 1; next } found' CHANGELOGS.md | grep -q '[^[:space:]]'; then
             echo "::error::Add a '## [$VERSION]' section to CHANGELOGS.md"
             exit 1
           fi
 
-          if [ "${NEW_TAG:-}" = true ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git tag -a "$TAG" -m "Release $TAG"
-            git push origin "$TAG"
-            echo "Created and pushed tag $TAG."
-          fi
-
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: prepare
@@ -92,10 +82,10 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Checkout tag
+      - name: Checkout release commit
         uses: actions/checkout@v7
         with:
-          ref: ${{ needs.prepare.outputs.tag }}
+          ref: ${{ needs.prepare.outputs.sha }}
 
       - name: Install .NET
         uses: actions/setup-dotnet@v6
@@ -123,16 +113,30 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout tag
+      - name: Checkout release commit
         uses: actions/checkout@v7
         with:
-          ref: ${{ needs.prepare.outputs.tag }}
+          ref: ${{ needs.prepare.outputs.sha }}
+          fetch-depth: 0
 
       - name: Download archives
         uses: actions/download-artifact@v8
         with:
           path: publish
           merge-multiple: true
+
+      - name: Create the tag if it does not exist
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG already exists."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$TAG" -m "Release $TAG"
+            git push origin "$TAG"
+          fi
 
       - name: Publish stable GitHub Release
         env:
@@ -143,6 +147,6 @@ jobs:
           awk -v title="## [$VERSION]" 'index($0, "## [") == 1 { found = index($0, title) == 1; next } found' CHANGELOGS.md > "$RUNNER_TEMP/notes.md"
 
           gh release create "$TAG" publish/DCTPublisher-linux-x64.zip publish/DCTPublisher-windows-x64.zip \
-            --target "$TAG" \
+            --verify-tag \
             --title "DCTPublisher $TAG (Linux, Windows)" \
             --notes-file "$RUNNER_TEMP/notes.md"
