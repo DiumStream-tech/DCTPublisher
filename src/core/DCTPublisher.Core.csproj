@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>DCTPublisher.Core</RootNamespace>
     <AssemblyName>DCTPublisher.Core</AssemblyName>
-    <Version>0.0.1</Version>
+    <Version>0.0.2</Version>
   </PropertyGroup>
   <!-- Steamworks.NET 2025.165.0 (SDK 1.65) is not on NuGet: official release DLLs. -->
   <ItemGroup>

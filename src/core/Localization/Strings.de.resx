@@ -1,0 +1,639 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="workspace" space="preserve">
+    <value>ARBEITSBEREICH</value>
+  </data>
+  <data name="home" space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="my-mods" space="preserve">
+    <value>Meine Mods</value>
+  </data>
+  <data name="upload-workshop" space="preserve">
+    <value>Workshop-Upload</value>
+  </data>
+  <data name="settings" space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="steamConnected" space="preserve">
+    <value>Steam-Verbindung</value>
+  </data>
+  <data name="demoConnected" space="preserve">
+    <value>Steam · verbunden</value>
+  </data>
+  <data name="steamAccount" space="preserve">
+    <value>Steam-Konto</value>
+  </data>
+  <data name="steamOnline" space="preserve">
+    <value>Steam online</value>
+  </data>
+  <data name="yourWorkshop" space="preserve">
+    <value>DEIN WORKSHOP</value>
+  </data>
+  <data name="homeTitle" space="preserve">
+    <value>Abonnements</value>
+  </data>
+  <data name="homeSubtitle" space="preserve">
+    <value>Workshop-Elemente, denen du auf Steam folgst.</value>
+  </data>
+  <data name="refresh" space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="subscribedItems" space="preserve">
+    <value>Abonnierte Elemente</value>
+  </data>
+  <data name="recentlyUpdated" space="preserve">
+    <value>Kürzlich aktualisiert</value>
+  </data>
+  <data name="subscriptionStatus" space="preserve">
+    <value>Abonnementstatus</value>
+  </data>
+  <data name="subscriptions" space="preserve">
+    <value>Abonnements</value>
+  </data>
+  <data name="subscriptionsHint" space="preserve">
+    <value>Mods, die du im Steam Workshop abonniert hast.</value>
+  </data>
+  <data name="searchSubscriptions" space="preserve">
+    <value>Abonnements durchsuchen…</value>
+  </data>
+  <data name="creatorStudio" space="preserve">
+    <value>CREATOR-STUDIO</value>
+  </data>
+  <data name="myModsTitle" space="preserve">
+    <value>Meine Workshop-Mods</value>
+  </data>
+  <data name="myModsSubtitle" space="preserve">
+    <value>Verwalte die Mods, die du im Steam Workshop veröffentlicht hast.</value>
+  </data>
+  <data name="uploadMod" space="preserve">
+    <value>Mod hochladen</value>
+  </data>
+  <data name="publishedMods" space="preserve">
+    <value>Veröffentlichte Mods</value>
+  </data>
+  <data name="totalSubscribers" space="preserve">
+    <value>Abonnenten insgesamt</value>
+  </data>
+  <data name="lastPublished" space="preserve">
+    <value>Zuletzt veröffentlicht</value>
+  </data>
+  <data name="yourPublishedMods" space="preserve">
+    <value>Deine veröffentlichten Mods</value>
+  </data>
+  <data name="publishedOnly" space="preserve">
+    <value>Hier werden nur Workshop-Elemente angezeigt, die deinem Steam-Konto gehören.</value>
+  </data>
+  <data name="searchMyMods" space="preserve">
+    <value>Deine Mods durchsuchen…</value>
+  </data>
+  <data name="publishing" space="preserve">
+    <value>VERÖFFENTLICHUNG</value>
+  </data>
+  <data name="uploadTitle" space="preserve">
+    <value>Im Workshop hochladen</value>
+  </data>
+  <data name="uploadSubtitle" space="preserve">
+    <value>Veröffentliche eine neue Mod oder aktualisiere ein bestehendes Workshop-Element.</value>
+  </data>
+  <data name="modFiles" space="preserve">
+    <value>Mod-Dateien</value>
+  </data>
+  <data name="modFilesHint" space="preserve">
+    <value>Wähle den Mod-Ordner aus, der mod.json enthält.</value>
+  </data>
+  <data name="dropFolder" space="preserve">
+    <value>Mod-Ordner auswählen</value>
+  </data>
+  <data name="orBrowse" space="preserve">
+    <value>oder Dateien auf deinem Computer durchsuchen</value>
+  </data>
+  <data name="folderRequirement" space="preserve">
+    <value>Ein Mod-Ordner mit mod.json · Maximale Größe 2 GB</value>
+  </data>
+  <data name="workshopDetails" space="preserve">
+    <value>Workshop-Details</value>
+  </data>
+  <data name="workshopDetailsHint" space="preserve">
+    <value>Diese Informationen werden auf deiner Workshop-Seite angezeigt.</value>
+  </data>
+  <data name="titleLabel" space="preserve">
+    <value>Titel *</value>
+  </data>
+  <data name="descriptionLabel" space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="categoryLabel" space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="visibilityLabel" space="preserve">
+    <value>Sichtbarkeit</value>
+  </data>
+  <data name="previewLabel" space="preserve">
+    <value>Vorschaubild</value>
+  </data>
+  <data name="uploadOptions" space="preserve">
+    <value>Upload-Optionen</value>
+  </data>
+  <data name="uploadOptionsHint" space="preserve">
+    <value>Lege fest, wie dieses Workshop-Element behandelt werden soll.</value>
+  </data>
+  <data name="createNewItem" space="preserve">
+    <value>Neues Workshop-Element erstellen</value>
+  </data>
+  <data name="createNewHint" space="preserve">
+    <value>Die in mod.json gespeicherte Workshop-ID nicht aktualisieren.</value>
+  </data>
+  <data name="changeNote" space="preserve">
+    <value>Änderungsnotiz</value>
+  </data>
+  <data name="steamSecure" space="preserve">
+    <value>Steam verwaltet die Authentifizierung sicher.</value>
+  </data>
+  <data name="publishWorkshop" space="preserve">
+    <value>Im Workshop veröffentlichen</value>
+  </data>
+  <data name="beforeUpload" space="preserve">
+    <value>Vor dem Hochladen</value>
+  </data>
+  <data name="tipOne" space="preserve">
+    <value>Stelle sicher, dass mod.json eine gültige Mod-ID und Version enthält.</value>
+  </data>
+  <data name="tipTwo" space="preserve">
+    <value>Verwende preview.png oder preview.jpg als Vorschaubild.</value>
+  </data>
+  <data name="tipThree" space="preserve">
+    <value>Entferne temporäre Dateien und Systemdateien.</value>
+  </data>
+  <data name="tipFour" space="preserve">
+    <value>Beim ersten Upload wird ein Workshop-Element erstellt; spätere Uploads aktualisieren es.</value>
+  </data>
+  <data name="uploadLimits" space="preserve">
+    <value>Upload-Limits</value>
+  </data>
+  <data name="preferences" space="preserve">
+    <value>EINSTELLUNGEN</value>
+  </data>
+  <data name="settingsTitle" space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="settingsSubtitle" space="preserve">
+    <value>Anwendungseinstellungen und Systemdiagnose.</value>
+  </data>
+  <data name="systemTitle" space="preserve">
+    <value>System</value>
+  </data>
+  <data name="systemHint" space="preserve">
+    <value>Überprüfung der Steam- und DataCenter-Tycoon-Umgebung.</value>
+  </data>
+  <data name="diagnosticsReady" space="preserve">
+    <value>Diagnose bereit</value>
+  </data>
+  <data name="demoEnvironment" space="preserve">
+    <value>Aktueller Steamworks-Status</value>
+  </data>
+  <data name="runChecks" space="preserve">
+    <value>Erneut überprüfen</value>
+  </data>
+  <data name="selectGameFolder" space="preserve">
+    <value>Spielordner auswählen</value>
+  </data>
+  <data name="steamClient" space="preserve">
+    <value>Steam-Client</value>
+  </data>
+  <data name="steamClientFound" space="preserve">
+    <value>Steam-Desktop-Client erkannt.</value>
+  </data>
+  <data name="detected" space="preserve">
+    <value>Erkannt</value>
+  </data>
+  <data name="steamworksApi" space="preserve">
+    <value>Steamworks-API</value>
+  </data>
+  <data name="ready" space="preserve">
+    <value>Bereit</value>
+  </data>
+  <data name="gameInstalled" space="preserve">
+    <value>DataCenter Tycoon installiert</value>
+  </data>
+  <data name="workshopAgreement" space="preserve">
+    <value>Workshop-Vereinbarung</value>
+  </data>
+  <data name="agreementHint" space="preserve">
+    <value>Akzeptiere die rechtliche Steam-Workshop-Vereinbarung vor dem Veröffentlichen.</value>
+  </data>
+  <data name="actionNeeded" space="preserve">
+    <value>Aktion erforderlich</value>
+  </data>
+  <data name="appearanceLanguage" space="preserve">
+    <value>Darstellung und Sprache</value>
+  </data>
+  <data name="appearanceHint" space="preserve">
+    <value>Wähle das Erscheinungsbild von DCTPublisher und die verwendete Sprache.</value>
+  </data>
+  <data name="theme" space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="themeHint" space="preserve">
+    <value>Wähle dein bevorzugtes Erscheinungsbild.</value>
+  </data>
+  <data name="dark" space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="light" space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="system" space="preserve">
+    <value>System</value>
+  </data>
+  <data name="language" space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="languageHint" space="preserve">
+    <value>Die Systemsprache wird automatisch ausgewählt, sofern sie unterstützt wird.</value>
+  </data>
+  <data name="systemDefault" space="preserve">
+    <value>Systemstandard</value>
+  </data>
+  <data name="languageInfo" space="preserve">
+    <value>Nicht unterstützte Systemspracheinstellungen verwenden Englisch. Die manuelle Auswahl wird gespeichert.</value>
+  </data>
+  <data name="aboutDescription" space="preserve">
+    <value>Ein Community-Tool zur Verwaltung und Veröffentlichung von DataCenter-Tycoon-Mods.</value>
+  </data>
+  <data name="developer" space="preserve">
+    <value>Entwickler</value>
+  </data>
+  <data name="platform" space="preserve">
+    <value>Plattform</value>
+  </data>
+  <data name="license" space="preserve">
+    <value>Lizenz</value>
+  </data>
+  <data name="publishingMode" space="preserve">
+    <value>Veröffentlichungsmodus</value>
+  </data>
+  <data name="publishingModeHint" space="preserve">
+    <value>Wähle, ob ein neues Workshop-Element erstellt oder ein bereits vorhandenes aktualisiert werden soll.</value>
+  </data>
+  <data name="newUpload" space="preserve">
+    <value>Neuer Upload</value>
+  </data>
+  <data name="newUploadHint" space="preserve">
+    <value>Neues Element im Steam Workshop erstellen.</value>
+  </data>
+  <data name="updateExisting" space="preserve">
+    <value>Bestehende Mod aktualisieren</value>
+  </data>
+  <data name="updateExistingHint" space="preserve">
+    <value>Änderungen an einem deiner veröffentlichten Elemente hochladen.</value>
+  </data>
+  <data name="selectPublishedMod" space="preserve">
+    <value>Veröffentlichte Mod auswählen</value>
+  </data>
+  <data name="workshopItemId" space="preserve">
+    <value>Workshop-Element-ID</value>
+  </data>
+  <data name="ownedItem" space="preserve">
+    <value>Dein veröffentlichtes Element</value>
+  </data>
+  <data name="updatePickerHelp" space="preserve">
+    <value>Hier sollten nur Elemente auswählbar sein, die von deinem verbundenen Steam-Konto veröffentlicht wurden.</value>
+  </data>
+  <data name="newModeSummary" space="preserve">
+    <value>Ein neues Workshop-Element wird erstellt. Seine ID wird nach einem erfolgreichen Upload in mod.json gespeichert.</value>
+  </data>
+  <data name="aboutSection" space="preserve">
+    <value>Über</value>
+  </data>
+  <data name="aboutHint" space="preserve">
+    <value>Informationen zur Anwendung und Mitwirkende.</value>
+  </data>
+  <data name="published" space="preserve">
+    <value>Veröffentlicht</value>
+  </data>
+  <data name="byYou" space="preserve">
+    <value>Von dir</value>
+  </data>
+  <data name="noPublishedModsMatch" space="preserve">
+    <value>Keine veröffentlichten Mods entsprechen deiner Suche.</value>
+  </data>
+  <data name="myModsPrototypeHint" space="preserve">
+    <value>Deine veröffentlichten Steam-Workshop-Elemente werden hier angezeigt, sobald Steam verbunden ist.</value>
+  </data>
+  <data name="steamConnection" space="preserve">
+    <value>Steam-Verbindung</value>
+  </data>
+  <data name="steamNotConfigured" space="preserve">
+    <value>Nicht konfiguriert</value>
+  </data>
+  <data name="steamRequiredTitle" space="preserve">
+    <value>Verbinde dich mit Steam, um deine Abonnements anzuzeigen</value>
+  </data>
+  <data name="steamRequiredText" space="preserve">
+    <value>DCTPublisher zeigt nur Workshop-Elemente an, die von deinem Steam-Konto abonniert wurden. Es werden keine Beispieldaten angezeigt.</value>
+  </data>
+  <data name="checkSteam" space="preserve">
+    <value>Steam-Verbindung überprüfen</value>
+  </data>
+  <data name="noPublishedItemsTitle" space="preserve">
+    <value>Keine veröffentlichten Workshop-Elemente geladen</value>
+  </data>
+  <data name="noPublishedItemsText" space="preserve">
+    <value>Deine veröffentlichten Elemente werden hier angezeigt, sobald dein Steam-Konto verbunden ist.</value>
+  </data>
+  <data name="browseFolder" space="preserve">
+    <value>Ordner durchsuchen</value>
+  </data>
+  <data name="folderValidated" space="preserve">
+    <value>Mod-Ordner überprüft</value>
+  </data>
+  <data name="folderInvalid" space="preserve">
+    <value>Mod-Ordner ist ungültig</value>
+  </data>
+  <data name="steamUnavailable" space="preserve">
+    <value>Steam-Verbindung nicht verfügbar.</value>
+  </data>
+  <data name="validationOnly" space="preserve">
+    <value>Für die Veröffentlichung wird dein verbundenes Steam-Konto benötigt. Außerdem sind Workshop-Berechtigungen für DataCenter Tycoon erforderlich.</value>
+  </data>
+  <data name="themeSystem" space="preserve">
+    <value>System</value>
+  </data>
+  <data name="save" space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="languageAuto" space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="settingsSaved" space="preserve">
+    <value>Einstellungen gespeichert.</value>
+  </data>
+  <data name="folderSelected" space="preserve">
+    <value>Ordner ausgewählt</value>
+  </data>
+  <data name="publishUnavailable" space="preserve">
+    <value>Die Steam-Veröffentlichung ist nicht verfügbar. Überprüfe deine Steam-Verbindung und App-Berechtigungen.</value>
+  </data>
+  <data name="diagnosticsPending" space="preserve">
+    <value>Überprüfung nicht ausgeführt</value>
+  </data>
+  <data name="realChecksOnly" space="preserve">
+    <value>Es werden nur überprüfte Ergebnisse angezeigt</value>
+  </data>
+  <data name="steamNotChecked" space="preserve">
+    <value>Der Verbindungsstatus des Steam-Clients wird hier angezeigt.</value>
+  </data>
+  <data name="notChecked" space="preserve">
+    <value>Nicht überprüft</value>
+  </data>
+  <data name="notConfigured" space="preserve">
+    <value>Nicht konfiguriert</value>
+  </data>
+  <data name="gameNotChecked" space="preserve">
+    <value>Installation nicht überprüft.</value>
+  </data>
+  <data name="agreementNotChecked" space="preserve">
+    <value>Steam konnte den Status der rechtlichen Workshop-Vereinbarung nicht überprüfen.</value>
+  </data>
+  <data name="agreementUnverified" space="preserve">
+    <value>Nicht verifiziert</value>
+  </data>
+  <data name="acceptAgreement" space="preserve">
+    <value>Vereinbarung akzeptieren</value>
+  </data>
+  <data name="agreementAccepted" space="preserve">
+    <value>Akzeptiert</value>
+  </data>
+  <data name="agreementRequired" space="preserve">
+    <value>Aktion erforderlich</value>
+  </data>
+  <data name="browseModFolder" space="preserve">
+    <value>Mod-Ordner durchsuchen</value>
+  </data>
+  <data name="selectedFolder" space="preserve">
+    <value>Ausgewählter Ordner</value>
+  </data>
+  <data name="folderScan" space="preserve">
+    <value>Mod-Ordner wird überprüft…</value>
+  </data>
+  <data name="folderValid" space="preserve">
+    <value>Ordner ist gültig</value>
+  </data>
+  <data name="folderError" space="preserve">
+    <value>Überprüfung des Ordners fehlgeschlagen</value>
+  </data>
+  <data name="steamIntegrationPending" space="preserve">
+    <value>Steamworks-Integration ausstehend</value>
+  </data>
+  <data name="loading" space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="loadingSettings" space="preserve">
+    <value>Anwendungseinstellungen</value>
+  </data>
+  <data name="loadingSteam" space="preserve">
+    <value>Steam-Verbindung</value>
+  </data>
+  <data name="loadingGame" space="preserve">
+    <value>DataCenter Tycoon</value>
+  </data>
+  <data name="loadingInterface" space="preserve">
+    <value>Benutzeroberfläche</value>
+  </data>
+  <data name="loadingPending" space="preserve">
+    <value>Ausstehend…</value>
+  </data>
+  <data name="loadingSettingsOk" space="preserve">
+    <value>Einstellungen geladen.</value>
+  </data>
+  <data name="loadingSettingsWarn" space="preserve">
+    <value>Standardeinstellungen werden verwendet.</value>
+  </data>
+  <data name="loadingSteamOk" space="preserve">
+    <value>Verbunden.</value>
+  </data>
+  <data name="loadingSteamWarn" space="preserve">
+    <value>Nicht verbunden.</value>
+  </data>
+  <data name="loadingGameOk" space="preserve">
+    <value>Installation erkannt.</value>
+  </data>
+  <data name="loadingGameWarn" space="preserve">
+    <value>Nicht erkannt.</value>
+  </data>
+  <data name="loadingInterfaceOk" space="preserve">
+    <value>Benutzeroberfläche bereit.</value>
+  </data>
+  <data name="openWorkshopPage" space="preserve">
+    <value>Workshop-Seite öffnen</value>
+  </data>
+  <data name="runtime001" space="preserve">
+    <value>Keine Spiellizenz</value>
+  </data>
+  <data name="runtime002" space="preserve">
+    <value>Dieses Steam-Konto besitzt DataCenter Tycoon nicht.</value>
+  </data>
+  <data name="runtime003" space="preserve">
+    <value>Steam konnte nicht bestätigen, dass dieses Konto DataCenter Tycoon besitzt.</value>
+  </data>
+  <data name="runtime004" space="preserve">
+    <value>Raubkopien sind verboten. Herunterladen und Veröffentlichen sind gesperrt.</value>
+  </data>
+  <data name="runtime005" space="preserve">
+    <value>Spiel auf Steam ansehen</value>
+  </data>
+  <data name="runtime006" space="preserve">
+    <value>Erneut überprüfen</value>
+  </data>
+  <data name="runtime007" space="preserve">
+    <value>Update-Prüfung fehlgeschlagen: </value>
+  </data>
+  <data name="runtime008" space="preserve">
+    <value>Version {0} ist verfügbar.</value>
+  </data>
+  <data name="runtime009" space="preserve">
+    <value>DCTPublisher ist auf dem neuesten Stand.</value>
+  </data>
+  <data name="runtime010" space="preserve">
+    <value>Version {0} ist verfügbar.</value>
+  </data>
+  <data name="runtime011" space="preserve">
+    <value>Aktualisieren und neu starten</value>
+  </data>
+  <data name="runtime012" space="preserve">
+    <value>Download-Seite öffnen</value>
+  </data>
+  <data name="runtime013" space="preserve">
+    <value>Warte, bis der Upload abgeschlossen ist.</value>
+  </data>
+  <data name="runtime014" space="preserve">
+    <value>Abonniert</value>
+  </data>
+  <data name="runtime015" space="preserve">
+    <value>Veröffentlicht</value>
+  </data>
+  <data name="runtime016" space="preserve">
+    <value>Abonnenten</value>
+  </data>
+  <data name="runtime017" space="preserve">
+    <value>Anzahl der Abonnenten nicht verfügbar</value>
+  </data>
+  <data name="runtime018" space="preserve">
+    <value>Abonnenten</value>
+  </data>
+  <data name="runtime019" space="preserve">
+    <value>Noch keine Abonnements</value>
+  </data>
+  <data name="runtime020" space="preserve">
+    <value>Noch keine veröffentlichten Mods</value>
+  </data>
+  <data name="runtime021" space="preserve">
+    <value>Abonniere Mods im Steam Workshop und aktualisiere anschließend die Ansicht.</value>
+  </data>
+  <data name="runtime022" space="preserve">
+    <value>Deine veröffentlichten Mods werden hier angezeigt.</value>
+  </data>
+  <data name="runtime023" space="preserve">
+    <value>Wird ausgeführt</value>
+  </data>
+  <data name="runtime024" space="preserve">
+    <value>Wird nicht ausgeführt</value>
+  </data>
+  <data name="runtime025" space="preserve">
+    <value>Steam-Client nicht erkannt. Starte Steam und melde dich an.</value>
+  </data>
+  <data name="runtime026" space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="runtime027" space="preserve">
+    <value>Ordner ausgewählt</value>
+  </data>
+  <data name="runtime028" space="preserve">
+    <value>Nicht erkannt</value>
+  </data>
+  <data name="runtime029" space="preserve">
+    <value>Installation nicht gefunden. Wähle unten manuell den Spielordner aus.</value>
+  </data>
+  <data name="runtime030" space="preserve">
+    <value>Rechtliche Workshop-Vereinbarung akzeptiert.</value>
+  </data>
+  <data name="runtime031" space="preserve">
+    <value>Akzeptiere die rechtliche Workshop-Vereinbarung, damit dein Element sichtbar wird.</value>
+  </data>
+  <data name="runtime032" space="preserve">
+    <value>Verbinde dich mit Steam, um zu veröffentlichen.</value>
+  </data>
+  <data name="runtime033" space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="runtime034" space="preserve">
+    <value>Was ist neu?</value>
+  </data>
+  <data name="runtime035" space="preserve">
+    <value>Das ausgewählte Workshop-Element wird aktualisiert.</value>
+  </data>
+  <data name="runtime036" space="preserve">
+    <value>Ein neues Workshop-Element wird erstellt.</value>
+  </data>
+  <data name="runtime037" space="preserve">
+    <value>Wähle eine veröffentlichte Mod aus.</value>
+  </data>
+  <data name="runtime038" space="preserve">
+    <value>Upload läuft… Lass die Anwendung geöffnet.</value>
+  </data>
+  <data name="accountOffline" space="preserve">
+    <value>Nicht verbunden</value>
+  </data>
+  <data name="accountOnline" space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="selectPublishedPlaceholder" space="preserve">
+    <value>Veröffentlichte Mod auswählen…</value>
+  </data>
+  <data name="selectFolderFirst" space="preserve">
+    <value>Wähle zuerst den Mod-Ordner aus.</value>
+  </data>
+  <data name="previewInvalid" space="preserve">
+    <value>Die Vorschau muss im PNG- oder JPG-Format vorliegen und kleiner als 1 MB sein.</value>
+  </data>
+  <data name="filterTag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="allTags" xml:space="preserve">
+    <value>Alle Tags</value>
+  </data>
+  <data name="sortBy" xml:space="preserve">
+    <value>Sortieren nach</value>
+  </data>
+  <data name="sortRecent" xml:space="preserve">
+    <value>Zuletzt aktualisiert</value>
+  </data>
+  <data name="sortSubscribers" xml:space="preserve">
+    <value>Die meisten Abonnenten</value>
+  </data>
+  <data name="sortTitle" xml:space="preserve">
+    <value>Titel A–Z</value>
+  </data>
+  <data name="noFilterResults" xml:space="preserve">
+    <value>Keine Abonnements entsprechen diesen Filtern.</value>
+  </data>
+  <data name="adjustFilters" xml:space="preserve">
+    <value>Versuche eine andere Suche oder setze die Filter zurück.</value>
+  </data>
+  <data name="resetFilters" xml:space="preserve">
+    <value>Filter zurücksetzen</value>
+  </data>
+</root>

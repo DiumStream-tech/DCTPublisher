@@ -1,5 +1,6 @@
 using Photino.NET;
 using DCTPublisher.Core.Services;
+using DCTPublisher.Core.Localization;
 using DCTPublisher.Core.Settings;
 using DCTPublisher.Core.Steam;
 using DCTPublisher.Core.Updates;
@@ -16,9 +17,9 @@ internal static class Program
         var settings = new SettingsService();
         var workshop = new WorkshopService();
         var steam = new SteamService();
-        var bridge = new AppBridge(settings, workshop, steam, new UpdateService());
+        var bridge = new AppBridge(settings, workshop, steam, new UpdateService(), new LocalizationService());
 
-        var uiPath = Path.Combine(AppContext.BaseDirectory, "wwwroot", "index.html");
+        var uiPath = Path.Combine(AppContext.BaseDirectory, "ui", "index.html");
         if (!File.Exists(uiPath))
             throw new FileNotFoundException("DCTPublisher UI files were not found.", uiPath);
 
@@ -30,7 +31,7 @@ internal static class Program
             .SetContextMenuEnabled(false)
             .SetDevToolsEnabled(false)
             .SetLogVerbosity(0)
-            .SetIconFile(Path.Combine(AppContext.BaseDirectory, "wwwroot", "img",
+            .SetIconFile(Path.Combine(AppContext.BaseDirectory, "ui", "img",
                 OperatingSystem.IsWindows() ? "logo.ico" : "logo.png"))
             .Load(uiPath);
 

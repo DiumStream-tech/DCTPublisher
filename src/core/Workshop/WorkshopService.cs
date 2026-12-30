@@ -40,6 +40,7 @@ public sealed class WorkshopService
 
         string title = Path.GetFileName(Path.TrimEndingDirectorySeparator(folder));
         string description = "";
+        string modId = "";
         string category = "Content";
         ulong workshopId = 0;
         try
@@ -50,6 +51,8 @@ public sealed class WorkshopService
                 CommentHandling = JsonCommentHandling.Skip
             });
             var root = document.RootElement;
+            if (root.TryGetProperty("id", out var idElement) && idElement.ValueKind == JsonValueKind.String)
+                modId = idElement.GetString() ?? "";
             if (root.TryGetProperty("name", out var name)) title = name.GetString() ?? title;
             if (root.TryGetProperty("description", out var desc)) description = desc.GetString() ?? "";
             if (root.TryGetProperty("workshop_id", out var wid))
@@ -74,9 +77,13 @@ public sealed class WorkshopService
         if (preview is not null && new FileInfo(preview).Length >= MaxPreviewBytes)
             return new { valid = false, error = "preview.png / preview.jpg must be smaller than 1 MB." };
 
+        if (string.IsNullOrWhiteSpace(modId) || modId.Length > 64 || !System.Text.RegularExpressions.Regex.IsMatch(modId, "^[A-Za-z0-9_-]+$"))
+            return new { valid = false, error = "mod.json id is required and must contain only letters, numbers, underscores or hyphens (64 characters maximum)." };
+
         return new
         {
             valid = true,
+            modId,
             folder,
             folderName = Path.GetFileName(Path.TrimEndingDirectorySeparator(folder)),
             fileCount = files.Length,

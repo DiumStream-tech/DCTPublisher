@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using DCTPublisher.Core.Models;
+using DCTPublisher.Core.Localization;
 using DCTPublisher.Core.Settings;
 using DCTPublisher.Core.Steam;
 using DCTPublisher.Core.Updates;
@@ -9,7 +10,7 @@ using DCTPublisher.Core.Workshop;
 
 namespace DCTPublisher.Core.Services;
 
-public sealed class AppBridge(SettingsService settings, WorkshopService workshop, SteamService steam, UpdateService updates)
+public sealed class AppBridge(SettingsService settings, WorkshopService workshop, SteamService steam, UpdateService updates, LocalizationService localization)
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -37,8 +38,10 @@ public sealed class AppBridge(SettingsService settings, WorkshopService workshop
             object result = command switch
             {
                 "getSettings" => new { settings = settings.Load(), steam = steam.GetStatus(), appVersion = UpdateService.CurrentVersion, systemLanguage = SystemLanguage() },
+                "getTranslations" => localization.GetTranslations(ReadString(data, "language", "auto"), SystemLanguage()),
                 "saveSettings" => SaveSettings(data),
-                "getSteamStatus" => steam.Initialize(),
+                "getSteamStatus" => steam.RefreshStatus(),
+                "showWorkshopEULA" => ShowWorkshopEULA(),
                 "getSubscriptions" => new { items = steam.GetSubscribedItems(ReadBool(data, "force")) },
                 "getPublishedMods" => new { items = steam.GetPublishedItems(ReadBool(data, "force")) },
                 "checkUpdate" => updates.Check(ReadBool(data, "force")),
@@ -102,6 +105,12 @@ public sealed class AppBridge(SettingsService settings, WorkshopService workshop
         return $"https://steamcommunity.com/sharedfiles/filedetails/?id={workshopId}";
     }
 
+    private object ShowWorkshopEULA()
+    {
+        steam.ShowWorkshopEULA();
+        return new { opened = true };
+    }
+
     private object SavePreview(JsonElement data)
     {
         var folder = ReadString(data, "folder");
@@ -133,6 +142,8 @@ public sealed class AppBridge(SettingsService settings, WorkshopService workshop
         var category = ReadString(data, "category", "Content");
         var visibility = ReadString(data, "visibility", "Public");
         var changeNote = ReadString(data, "changeNote");
+        if (System.Text.Encoding.UTF8.GetByteCount(changeNote) > 8000)
+            return new { success = false, error = "The change note must not exceed 8,000 UTF-8 bytes." };
         var mode = ReadString(data, "mode", "new");
         var previewPath = ReadString(data, "previewPath");
         ulong workshopId = 0;

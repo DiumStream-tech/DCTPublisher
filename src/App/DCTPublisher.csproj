@@ -6,8 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>DCTPublisher</RootNamespace>
     <AssemblyName>DCTPublisher</AssemblyName>
-    <Version>0.0.1</Version>
-    <ApplicationIcon>wwwroot/img/logo.ico</ApplicationIcon>
+    <Version>0.0.2</Version>
+    <ApplicationIcon>ui/img/logo.ico</ApplicationIcon>
     <ApplicationManifest Condition="'$(OS)' == 'Windows_NT'">app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
@@ -20,7 +20,7 @@
     <Content Include="steam_appid.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="wwwroot/**/*">
+    <Content Include="ui/**/*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

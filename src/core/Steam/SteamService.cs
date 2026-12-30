@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.Win32;
 using Steamworks;
 
 namespace DCTPublisher.Core.Steam;
@@ -15,10 +16,16 @@ public sealed class SteamService : IDisposable
     private CallResult<CreateItemResult_t>? _createResult;
     private CallResult<SubmitItemUpdateResult_t>? _submitResult;
     private CallResult<SteamUGCQueryCompleted_t>? _queryResult;
-    // The Workshop legal agreement can only be observed through a publish response:
-    // this remembers the last one so the Settings diagnostics do not have to guess.
+    private CallResult<WorkshopEULAStatus_t>? _workshopEulaResult;
     private bool _legalAgreementChecked;
     private bool _legalAgreementAccepted;
+    private DateTime _legalAgreementCheckedAt = DateTime.MinValue;
+    private static readonly TimeSpan LegalAgreementCacheLifetime = TimeSpan.FromSeconds(30);
+
+    private static readonly HashSet<string> AllowedContentExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".json", ".txt", ".md", ".png", ".jpg", ".uplugin", ".pak", ".utoc", ".ucas", ".wav", ".ogg"
+    };
 
     private static readonly TimeSpan CacheLifetime = TimeSpan.FromMinutes(1);
     private (DateTime At, IReadOnlyList<object> Items)? _subscribedCache;
@@ -31,6 +38,10 @@ public sealed class SteamService : IDisposable
 
     public object GetStatus()
     {
+        if (_initialized && _status == "connected"
+            && DateTime.UtcNow - _legalAgreementCheckedAt >= LegalAgreementCacheLifetime)
+            RefreshWorkshopEulaStatus();
+
         var gameInstalled = false;
         var gamePath = "";
         // Ask Steam where the game is installed.
@@ -65,6 +76,15 @@ public sealed class SteamService : IDisposable
         {
             var appIdPath = Path.Combine(AppContext.BaseDirectory, "steam_appid.txt");
             if (!File.Exists(appIdPath)) File.WriteAllText(appIdPath, GameAppId.ToString());
+
+            if (!EnsureSteamClientRunning())
+            {
+                _status = "steam_not_running";
+                _message = OperatingSystem.IsLinux()
+                    ? "Steam is not running. Start Steam manually, then try again."
+                    : "Steam is not running and could not be started automatically.";
+                return GetStatus();
+            }
 
             if (!_initialized)
             {
@@ -120,6 +140,158 @@ public sealed class SteamService : IDisposable
         return GetStatus();
     }
 
+    private static bool EnsureSteamClientRunning()
+    {
+        try
+        {
+            if (SteamAPI.IsSteamRunning()) return true;
+        }
+        catch
+        {
+            // Continue to the platform-specific launch attempt.
+        }
+
+        try
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                string? steamPath = null;
+                using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam"))
+                    steamPath = key?.GetValue("SteamPath") as string;
+
+                var candidates = new[]
+                {
+                    string.IsNullOrWhiteSpace(steamPath) ? null : Path.Combine(steamPath, "steam.exe"),
+                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steam.exe"),
+                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Steam", "steam.exe")
+                };
+
+                var executable = candidates.FirstOrDefault(path => !string.IsNullOrWhiteSpace(path) && File.Exists(path));
+                if (executable is null) return false;
+
+                Process.Start(new ProcessStartInfo(executable) { UseShellExecute = true });
+            }
+            else if (OperatingSystem.IsLinux())
+            {
+                // On Linux, never start Steam as a child of DCTPublisher.
+                // The user must start the desktop client independently so closing
+                // DCTPublisher cannot affect the Steam process.
+                return false;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        catch
+        {
+            return false;
+        }
+
+        // Steam may take a few seconds to start. Wait briefly before initializing Steamworks.
+        var timeout = Stopwatch.StartNew();
+        while (timeout.Elapsed < TimeSpan.FromSeconds(30))
+        {
+            try
+            {
+                if (SteamAPI.IsSteamRunning()) return true;
+            }
+            catch
+            {
+                // Keep waiting while the client starts.
+            }
+
+            Thread.Sleep(500);
+        }
+
+        return false;
+    }
+
+    public object RefreshStatus()
+    {
+        // Steam account switching can leave the existing Steamworks IPC session attached
+        // to the previous user. Recreate that session so InitEx binds to the current user.
+        if (_initialized)
+        {
+            try
+            {
+                SteamAPI.RunCallbacks();
+                SteamAPI.Shutdown();
+            }
+            catch
+            {
+                // Continue with a fresh initialization attempt.
+            }
+        }
+
+        _initialized = false;
+        _status = "not_initialized";
+        _message = "Refreshing the Steam connection.";
+        _personaName = "";
+        _steamId = 0;
+        _subscribedCache = null;
+        _publishedCache = null;
+        _legalAgreementChecked = false;
+        _legalAgreementAccepted = false;
+        _legalAgreementCheckedAt = DateTime.MinValue;
+
+        return Initialize();
+    }
+
+    private void SetDisconnectedStatus(string status, string message)
+    {
+        _status = status;
+        _message = message;
+        _personaName = "";
+        _steamId = 0;
+        _subscribedCache = null;
+        _publishedCache = null;
+        _legalAgreementChecked = false;
+        _legalAgreementAccepted = false;
+        _legalAgreementCheckedAt = DateTime.MinValue;
+    }
+
+    private void RefreshWorkshopEulaStatus(bool force = false)
+    {
+        if (!force && DateTime.UtcNow - _legalAgreementCheckedAt < LegalAgreementCacheLifetime) return;
+        _legalAgreementChecked = false;
+        _legalAgreementCheckedAt = DateTime.UtcNow;
+        try
+        {
+            var call = SteamUGC.GetWorkshopEULAStatus();
+            if (call == SteamAPICall_t.Invalid)
+                return;
+
+            var completion = new TaskCompletionSource<WorkshopEULAStatus_t>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _workshopEulaResult = CallResult<WorkshopEULAStatus_t>.Create((result, ioFailure) =>
+            {
+                if (ioFailure) completion.TrySetException(new IOException("Steam could not retrieve the Workshop agreement status."));
+                else completion.TrySetResult(result);
+            });
+            _workshopEulaResult.Set(call);
+            var result = PumpUntil(completion.Task);
+            if (result.m_eResult != EResult.k_EResultOK)
+                return;
+
+            _legalAgreementChecked = true;
+            _legalAgreementAccepted = result.m_bAccepted && !result.m_bNeedsAction;
+            _legalAgreementCheckedAt = DateTime.UtcNow;
+        }
+        catch
+        {
+            // Keep the status unknown when Steam's asynchronous request fails.
+            _legalAgreementChecked = false;
+            _legalAgreementAccepted = false;
+            _legalAgreementCheckedAt = DateTime.UtcNow;
+        }
+    }
+
+    public void ShowWorkshopEULA()
+    {
+        EnsureConnected();
+        SteamUGC.ShowWorkshopEULA();
+    }
+
     public IReadOnlyList<object> GetSubscribedItems(bool force = false)
     {
         EnsureConnected();
@@ -144,7 +316,15 @@ public sealed class SteamService : IDisposable
         if (count == 0) return Array.Empty<object>();
         var ids = new PublishedFileId_t[(int)count];
         uint received = SteamUGC.GetSubscribedItems(ids, count);
-        return ids.Take((int)received).Chunk(50).SelectMany(batch => QueryDetails(batch)).ToArray();
+        var items = new List<object>((int)received);
+        for (var offset = 0; offset < received; offset += 50)
+        {
+            var batchCount = (int)Math.Min(50u, received - offset);
+            var batch = new PublishedFileId_t[batchCount];
+            Array.Copy(ids, (int)offset, batch, 0, batchCount);
+            items.AddRange(QueryDetails(batch));
+        }
+        return items;
     }
 
     private IReadOnlyList<object> LoadPublishedItems()
@@ -249,11 +429,6 @@ public sealed class SteamService : IDisposable
             throw new InvalidOperationException($"Workshop upload failed: {submitted.m_eResult}.");
         if (!created) PersistWorkshopId(folder, itemId);
 
-        // Steam only ever reports the legal agreement state through this response:
-        // remember it so the Settings diagnostics reflect it until the next publish.
-        _legalAgreementChecked = true;
-        _legalAgreementAccepted = !submitted.m_bUserNeedsToAcceptWorkshopLegalAgreement;
-
         return new {
             success = true, created, workshopId = itemId.ToString(),
             legalAgreementRequired = submitted.m_bUserNeedsToAcceptWorkshopLegalAgreement,
@@ -285,6 +460,7 @@ public sealed class SteamService : IDisposable
 
     // The preview URL is only readable while the query handle is still open.
     private static object ToItem(UGCQueryHandle_t query, uint index, SteamUGCDetails_t d) => new {
+        subscribers = SteamUGC.GetQueryUGCStatistic(query, index, EItemStatistic.k_EItemStatistic_NumSubscriptions, out ulong subscribersCount) ? subscribersCount : (ulong?)null,
         workshopId = d.m_nPublishedFileId.m_PublishedFileId.ToString(),
         title = d.m_rgchTitle, description = d.m_rgchDescription,
         ownerSteamId = d.m_ulSteamIDOwner.ToString(), previewUrl = SteamUGC.GetQueryUGCPreviewURL(query, index, out string url, 1024) ? url : "",
@@ -348,11 +524,6 @@ public sealed class SteamService : IDisposable
         var staging = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "DCTPublisher", "staging", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(staging);
-        var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            ".json", ".txt", ".md", ".png", ".jpg", ".uplugin", ".pak", ".utoc", ".ucas", ".wav", ".ogg"
-        };
-
         try
         {
             foreach (var source in Directory.EnumerateFiles(sourceFolder, "*", SearchOption.AllDirectories))
@@ -366,7 +537,7 @@ public sealed class SteamService : IDisposable
                     || source.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
                         .Any(part => part.Equals("__MACOSX", StringComparison.OrdinalIgnoreCase)))
                     continue;
-                if (!allowed.Contains(info.Extension)) continue;
+                if (!AllowedContentExtensions.Contains(info.Extension)) continue;
 
                 var relative = Path.GetRelativePath(sourceFolder, source);
                 var destination = Path.Combine(staging, relative);
