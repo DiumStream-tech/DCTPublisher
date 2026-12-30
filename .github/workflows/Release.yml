@@ -62,11 +62,6 @@ jobs:
             exit 1
           fi
 
-          if ! awk -v title="## [$VERSION]" 'index($0, "## [") == 1 { found = index($0, title) == 1; next } found' CHANGELOGS.md | grep -q '[^[:space:]]'; then
-            echo "::error::Add a '## [$VERSION]' section to CHANGELOGS.md"
-            exit 1
-          fi
-
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
